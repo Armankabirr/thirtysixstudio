@@ -3,15 +3,17 @@ import Canvas from "./Canvas";
 import data from "./data";
 import LocomotiveScroll from "locomotive-scroll";
 import { useEffect, useState, useRef } from "react";
+import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { Circ, Expo } from "gsap/all";
 
 function App() {
-  const [showCanvas, setShowCanvas] = useState(true);
+  const [showCanvas, setShowCanvas] = useState(false);
   const headingref = useRef(null);
   const growingSpan = useRef(null);
 
   useEffect(() => {
-    const _locomotiveScroll = new LocomotiveScroll();
+    const locomotiveScroll = new LocomotiveScroll();
   }, []);
 
   useEffect(() => {
@@ -65,12 +67,12 @@ function App() {
     <>
       <span
         ref={growingSpan}
-        className="growing rounded-full block fixed -top-5 -left-5 w-5 h-5"
+        className="growing rounded-full block fixed top-[-20px] left-[-20px] w-5 h-5"
       ></span>
       <div className="w-full relative min-h-screen font-['Helvetica_Now_Display']">
         {showCanvas &&
-          data[0].map((canvasdets, idx) => <Canvas key={idx} details={canvasdets} />)}
-        <div className="w-full relative z-1 h-screen ">
+          data[0].map((canvasdets, index) => <Canvas details={canvasdets} />)}
+        <div className="w-full relative z-[1] h-screen ">
           <nav className="w-full p-8 flex justify-between z-50">
             <div className="brand text-2xl font-md">thirtysixstudios</div>
             <div className="links flex gap-10">
@@ -116,7 +118,7 @@ function App() {
       </div>
       <div className="w-full relative h-screen  mt-32 px-10">
         {showCanvas &&
-          data[1].map((canvasdets, idx) => <Canvas key={idx} details={canvasdets} />)}
+          data[1].map((canvasdets, index) => <Canvas details={canvasdets} />)}
         <h1 className="text-8xl tracking-tighter">about the brand</h1>
         <p className="text-4xl leading-[1.8] w-[80%] mt-10 font-light">
           we are a team of designers, developers, and strategists who are
