@@ -1,14 +1,17 @@
 import React from 'react';
 import Canvas from './Canvas';
+import './index.css';
 
-const App = () => {
+function App() {
   return (
-      <>
-        <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-          <Canvas />
-        </div>
-      </>
+    <>
+      <div className="w-full min-h-screen bg-black text-white">
+        <Canvas startIndex={0} />
+        <Canvas startIndex={150} />
+        <Canvas startIndex={300} />
+      </div>
+    </>
   );
-};
+}
 
 export default App;
